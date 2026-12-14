@@ -11,6 +11,7 @@ Configuration lives under the `nowo_password_strength` key in `config/packages/n
 - [Condition keys (profiles or inline `conditions`)](#condition-keys-profiles-or-inline-conditions)
 - [`form_theme`](#form_theme)
 - [PasswordToggleBundle](#passwordtogglebundle)
+- [Runtime settings (REQ-RUNTIME-004)](#runtime-settings-req-runtime-004)
 
 ## Full example
 
@@ -126,3 +127,28 @@ The bundle maps `form_theme` to a dedicated Twig theme that adds `password_stren
 ## PasswordToggleBundle
 
 When `use_password_toggle: true` and PasswordToggleBundle is installed, the toggle form theme is prepended automatically. Set `use_password_toggle: false` or `parent_form_type: Symfony\Component\Form\Extension\Core\Type\PasswordType` to disable.
+
+## Runtime settings (REQ-RUNTIME-004)
+
+**None DB-capable; every setting is env-only, so the bundle has no settings port, no Instance Settings section and no
+`runtime_settings` option.** This is the documentation-only path of REQ-RUNTIME-004 (rule 6).
+
+The only env-style values of this bundle are the password rules (`profiles`, `default_profile`), and they are a
+**security control**: a value served from the database would let a settings admin weaken the password policy of every
+form. Everything else is form wiring (which parent type, which theme) or presentation defaults that a field can override
+per use; none is a value a host would put in `.env`. A host that wants admin-editable or per-tenant profiles already has
+a port for it: alias `Nowo\PasswordStrengthBundle\Profile\PasswordProfileProviderInterface` to its own service (see
+[Profiles](#profiles)); that is the host's own decision and the bundle default never reads a database.
+
+| Key | Type | Default | Secret | Env-only | Why env-only |
+| --- | --- | --- | --- | --- | --- |
+| `profiles` (and the legacy `levels`) | map | weak / medium / strong | no | yes | **security control**: the password rules; validated when the container is built (a profile without rules fails the build) |
+| `default_profile` (and the legacy `default_level`) | string | `medium` | no | yes | **security control**: which rules apply when a field or constraint names none; must exist under `profiles` at build time |
+| `csp_nonce_attribute` | string | `csp_nonce` | no | yes | **security control**: the request attribute that carries the CSP nonce |
+| `form_theme` | string | `form_div_layout.html.twig` | no | yes | compile-time wiring: selects the Twig form theme prepended to `twig.form_themes` |
+| `use_password_toggle`, `parent_form_type` | bool / string\|null | `true` / `null` | no | yes | compile-time wiring: resolve the parent form type and the toggle theme when the container is built |
+| `feedback_position`, `show_requirements`, `live_feedback`, `generator_mode`, `generator_count` | enum / bool / bool / enum / int (1–10) | `below` / `true` / `true` / `off` / `3` | no | yes | presentation defaults of the form type; every field can override them with the option of the same name |
+| `ui_translation_domain` | string\|null | `null` | no | yes | presentation: translation domain of the widget copy (also a form option) |
+| `ui_classes.*` (`generate_button`, `button_primary`, `button_secondary`, `requirement_met`, `requirement_unmet`, `requirements_list`, `feedback`, `alert`) | string\|null | `null` | no | yes | presentation: class strings of the widget (also a form option) |
+
+The bundle owns no secret, stores nothing and makes no outbound request.

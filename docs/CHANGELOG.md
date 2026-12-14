@@ -44,6 +44,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- REQ-RUNTIME-004: new "Runtime settings" section in docs/CONFIGURATION.md. None of the settings is DB-capable (the
+  password profiles and the default profile are a security control, the CSP nonce attribute too, and the rest is form
+  wiring or per-field presentation defaults), so the bundle has no settings port and no `runtime_settings` option. A
+  host that wants profiles from its own store keeps aliasing `PasswordProfileProviderInterface`. No code change.
+
 ## [2.14.2] - 2026-12-13
 
 ### Changed
