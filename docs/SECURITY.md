@@ -12,6 +12,7 @@
 - [Reporting](#reporting)
 - [Release security checklist (12.4.1)](#release-security-checklist-1241)
 - [AI security audit](#ai-security-audit)
+  - [Findings (2026-10-27, all fixed in 2.10.0, PR #66)](#findings-2026-10-27-all-fixed-in-2100-pr-66)
 
 ## Attack surface
 

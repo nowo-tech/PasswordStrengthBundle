@@ -166,7 +166,7 @@ As an integrator, I select a form theme matching Bootstrap, Foundation, Tailwind
 
 ## Success Criteria
 
-- **SC-001**: **69/69** files under `src/` mapped in [`code-inventory.md`](code-inventory.md).
+- **SC-001**: **71/71** files under `src/` mapped in [`code-inventory.md`](code-inventory.md).
 - **SC-002**: Config keys match `Configuration.php` and `docs/CONFIGURATION.md`.
 - **SC-003**: PHPUnit + PHPStan + Vitest pass (`make release-check`).
 - **SC-004**: PHP and TS evaluators agree on valid/invalid passwords for shared fixtures.
